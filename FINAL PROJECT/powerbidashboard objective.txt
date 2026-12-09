@@ -1,0 +1,332 @@
+Power BI Project: Sales Performance Dashboard
+1. Project objective
+Your dashboard should answer:
+- How much are we selling?
+- How profitable are we?
+- Which products/categories perform best?
+- Which cities/states generate the most revenue?
+- Which customer segments are most valuable?
+- Which sales channels perform best?
+- Are we meeting our sales targets?
+- How is performance changing over time?
+A good resume project title:
+Sales Performance & Business Intelligence Dashboard using Power BI
+
+Skills you can demonstrate:
+
+Power Query | Data Cleaning | Data Modeling | DAX | Time Intelligence | KPI Analysis | Interactive Dashboards | Data Visualization
+2. Import the Excel file
+Open Power BI Desktop.
+
+Go to:
+
+Home → Get Data → Excel
+
+Select:
+
+PowerBI_Resume_Sales_Dataset.xlsx
+
+You should see:
+Table	Purpose
+Sales	Main transaction/fact table
+Products	Product information
+Customers	Customer information
+Date	Date dimension
+Targets	Sales targets
+
+
+Select all five tables.
+
+Click Load.
+3. Create the data model
+Your model should look like a star schema.
+                 Date
+                  |
+                  |
+Customers ---- Sales ---- Products
+                  |
+                  |
+               Targets
+
+More specifically:
+Date[Date] -------- Sales[OrderDate]
+
+Products[ProductID] -------- Sales[ProductID]
+
+Customers[CustomerID] ------ Sales[CustomerID]
+
+For Targets:
+Date[YearMonth] -------- Targets[Month]
+
+and category can connect through:
+Products[Category] ------ Targets[Category]
+
+However, for a clean professional model, I recommend eventually using a separate Category dimension rather than directly connecting Products and Targets.
+4. Relationships
+Go to:
+
+Model view → Manage relationships
+
+Create:
+Relationship 1
+Date[Date]
+     ↓
+Sales[OrderDate]
+
+Cardinality:
+
+One to many (1:*)
+
+Cross-filter:
+
+Single
+Relationship 2
+Products[ProductID]
+       ↓
+Sales[ProductID]
+
+Cardinality:
+
+One to many (1:*)
+
+Cross-filter:
+
+Single
+Relationship 3
+Customers[CustomerID]
+       ↓
+Sales[CustomerID]
+
+Cardinality:
+
+One to many (1:*)
+
+Cross-filter:
+
+Single
+5. Mark Date table
+This is important for your DAX/time intelligence.
+
+Select the Date table.
+
+Go to:
+
+Table tools → Mark as date table
+
+Select:
+Date[Date]
+
+6. Create your DAX measures
+Create a dedicated measure table if you want your project to look professional.
+
+Right-click the Sales table:
+
+New table
+Measures = DATATABLE(
+    "Measure", STRING,
+    {{"Sales Measures"}}
+)
+
+You can then hide the dummy column.
+
+Alternatively, simply create the measures in Sales.
+7. Basic KPI measures
+Total Sales
+Total Sales =
+SUM(Sales[NetSales])
+
+Total Cost
+Total Cost =
+SUM(Sales[Cost])
+
+Total Profit
+Total Profit =
+SUM(Sales[Profit])
+
+Total Quantity
+Total Quantity =
+SUM(Sales[Quantity])
+
+Total Orders
+Total Orders =
+DISTINCTCOUNT(Sales[OrderID])
+
+Total Customers
+Total Customers =
+DISTINCTCOUNT(Sales[CustomerID])
+
+Average Order Value
+Average Order Value =
+DIVIDE(
+    [Total Sales],
+    [Total Orders]
+)
+
+Profit Margin
+Profit Margin =
+DIVIDE(
+    [Total Profit],
+    [Total Sales]
+)
+
+8. Discount measures
+Total Discount
+Total Discount =
+SUM(Sales[DiscountAmount])
+
+Discount %
+Discount % =
+DIVIDE(
+    [Total Discount],
+    SUM(Sales[GrossSales])
+)
+
+9. Time intelligence
+This is an important part of your resume project.
+Sales YTD
+Sales YTD =
+TOTALYTD(
+    [Total Sales],
+    'Date'[Date]
+)
+
+Sales Previous Year
+Sales PY =
+CALCULATE(
+    [Total Sales],
+    SAMEPERIODLASTYEAR('Date'[Date])
+)
+
+Sales YoY Growth
+Sales YoY Growth =
+DIVIDE(
+    [Total Sales] - [Sales PY],
+    [Sales PY]
+)
+
+Format as Percentage.
+Profit Previous Year
+Profit PY =
+CALCULATE(
+    [Total Profit],
+    SAMEPERIODLASTYEAR('Date'[Date])
+)
+
+Profit YoY Growth
+Profit YoY Growth =
+DIVIDE(
+    [Total Profit] - [Profit PY],
+    [Profit PY]
+)
+
+10. Sales target measures
+From the Targets table:
+Sales Target =
+SUM(Targets[SalesTarget])
+
+Target Achievement %
+Target Achievement % =
+DIVIDE(
+    [Total Sales],
+    [Sales Target]
+)
+
+Target Variance
+Target Variance =
+[Total Sales] - [Sales Target]
+
+11. Product ranking
+Since you were working on RANKX recently, definitely include this in the project.
+
+Create:
+Product Rank =
+RANKX(
+    ALL(Products[ProductName]),
+    [Total Sales],
+    ,
+    DESC,
+    DENSE
+)
+
+Then create:
+Top 5 Product Sales =
+IF(
+    [Product Rank] <= 5,
+    [Total Sales]
+)
+
+This allows you to show your Top 5 Products.
+12. Category ranking
+Category Rank =
+RANKX(
+    ALL(Products[Category]),
+    [Total Sales],
+    ,
+    DESC,
+    DENSE
+)
+
+13. Customer analysis
+Customer Sales
+Customer Sales =
+[Total Sales]
+
+You can use this measure against CustomerName.
+Customer Rank
+Customer Rank =
+RANKX(
+    ALL(Customers[CustomerName]),
+    [Total Sales],
+    ,
+    DESC,
+    DENSE
+)
+
+
+┌─────────────────────────────────────────────────────────┐
+│       SALES PERFORMANCE DASHBOARD                       │
+│       Executive Overview                                │
+├──────────┬──────────┬──────────┬──────────┬────────────┤
+│ Sales    │ Profit   │ Margin   │ Orders   │ Customers  │
+├──────────┴──────────┴──────────┴──────────┴────────────┤
+│                                                         │
+│              Monthly Sales Trend                        │
+│                                                         │
+├────────────────────────────┬────────────────────────────┤
+│ Sales & Profit by Category  │ Sales by Channel           │
+│                            │                            │
+├────────────────────────────┼────────────────────────────┤
+│ Top 5 Products             │ Sales by State             │
+│                            │                            │
+└────────────────────────────┴────────────────────────────┘
+
+
+I created a Sales Performance and Business Intelligence Dashboard in Power BI using a realistic sales dataset containing more than 3,200 transactions.
+
+The project focused on analyzing sales, profit, products, customers, regions, sales channels, and target achievement.
+
+I first imported and cleaned the data using Power Query. I then created a star-schema data model with Sales as the fact table and Products, Customers, and Date as dimension tables.
+
+I created DAX measures for total sales, total profit, profit margin, average order value, YTD sales, previous-year sales, YoY growth, target achievement, and product ranking using RANKX.
+
+The dashboard contains three major analytical pages: an executive overview, product and category analysis, and customer and regional analysis. I also implemented slicers, drill-through, tooltips, conditional formatting, and interactive navigation.
+
+The main objective was to allow management to quickly identify sales trends, high-performing products, profitable customer segments, regional opportunities, and whether sales targets were being achieved.
+
+
+
+What to mention in your resume
+Sales Performance & Business Intelligence Dashboard | Power BI
+
+Developed an interactive Power BI dashboard to analyze sales, profitability, customers, products, regions, channels, and sales targets using a realistic 3,200+ transaction dataset.
+
+Designed a star-schema data model integrating Sales, Products, Customers, Date, and Target tables.
+
+Created DAX measures for Total Sales, Profit, Profit Margin, Average Order Value, YoY Growth, YTD Sales, Target Achievement, and dynamic product/customer rankings using RANKX.
+
+Implemented time-intelligence analysis using TOTALYTD and SAMEPERIODLASTYEAR to compare current and previous-year performance.
+
+Built interactive dashboards with KPI cards, trend analysis, product rankings, regional analysis, customer segmentation, drill-through pages, slicers, tooltips, and conditional formatting.
+
+Used Power Query for data preparation and Power BI data modeling to deliver actionable business insights for management decision-making.
+

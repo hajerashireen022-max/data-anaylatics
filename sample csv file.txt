@@ -1,0 +1,22 @@
+
+OrderID,OrderDate,CustomerName,City,State,Product,Category,Quantity,UnitPrice,Sales,Profit,PaymentMode
+1001,2026-01-05,Rahul,Hyderabad,Telangana,Laptop,Electronics,2,55000,110000,12000,UPI
+1002,2026-01-06,Priya,Bangalore,Karnataka,Mobile,Electronics,3,20000,60000,9000,Credit Card
+1003,2026-01-07,Amit,Chennai,Tamil Nadu,Table,Furniture,1,12000,12000,2500,Cash
+1004,2026-01-08,Sneha,Hyderabad,Telangana,Chair,Furniture,4,3000,12000,3000,UPI
+1005,2026-01-10,Kiran,Mumbai,Maharashtra,Laptop,Electronics,1,55000,55000,6000,Debit Card
+1006,2026-01-12,Anjali,Pune,Maharashtra,Mobile,Electronics,2,20000,40000,7000,UPI
+1007,2026-01-15,Vijay,Delhi,Delhi,Desk,Furniture,2,8000,16000,3500,Cash
+1008,2026-01-18,Neha,Hyderabad,Telangana,Mobile,Electronics,5,20000,100000,15000,Credit Card
+1009,2026-01-20,Arjun,Bangalore,Karnataka,Chair,Furniture,3,3000,9000,2000,UPI
+1010,2026-01-22,Meera,Chennai,Tamil Nadu,Laptop,Electronics,2,55000,110000,13000,Debit Card
+1011,2026-02-02,Rahul,Hyderabad,Telangana,Mobile,Electronics,2,20000,40000,6000,UPI
+1012,2026-02-05,Priya,Bangalore,Karnataka,Table,Furniture,2,12000,24000,5000,Cash
+1013,2026-02-08,Amit,Chennai,Tamil Nadu,Laptop,Electronics,1,55000,55000,6500,Credit Card
+1014,2026-02-10,Sneha,Hyderabad,Telangana,Desk,Furniture,3,8000,24000,5500,UPI
+1015,2026-02-15,Kiran,Mumbai,Maharashtra,Mobile,Electronics,4,20000,80000,11000,Debit Card
+1016,2026-02-18,Anjali,Pune,Maharashtra,Chair,Furniture,5,3000,15000,3500,Cash
+1017,2026-02-20,Vijay,Delhi,Delhi,Laptop,Electronics,1,55000,55000,7000,UPI
+1018,2026-02-22,Neha,Hyderabad,Telangana,Table,Furniture,2,12000,24000,5000,Credit Card
+1019,2026-02-25,Arjun,Bangalore,Karnataka,Mobile,Electronics,3,20000,60000,8500,UPI
+1020,2026-02-28,Meera,Chennai,Tamil Nadu,Desk,Furniture,2,8000,16000,4000,Cash

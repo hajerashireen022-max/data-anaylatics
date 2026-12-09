@@ -1,0 +1,16 @@
+Order ID,Order Date,Customer Name,Product,Category,Region,Quantity,Unit Price,Sales
+1001,01-01-26,Rahul,Laptop,Electronics,Hyderabad,2,45000,90000
+1002,02-01-26,Priya,Mobile,Electronics,Chennai,3,20000,60000
+1003,03-01-26,Amit,Chair,Furniture,Bangalore,5,3000,15000
+1004,04-01-26,Sneha,Table,Furniture,Hyderabad,2,7000,14000
+1005,05-01-26,Kiran,Headphones,Accessories,Mumbai,4,1500,6000
+1006,06-01-26,Anjali,Laptop,Electronics,Chennai,1,45000,45000
+1007,07-01-26,Vijay,Mobile,Electronics,Bangalore,2,20000,40000
+1008,08-01-26,Meena,Chair,Furniture,Mumbai,3,3000,9000
+1009,09-01-26,Arjun,Table,Furniture,Chennai,4,7000,28000
+1010,10-01-26,Divya,Headphones,Accessories,Hyderabad,5,1500,7500
+1011,11-01-26,Rohit,Laptop,Electronics,Mumbai,2,45000,90000
+1012,12-01-26,Pooja,Mobile,Electronics,Hyderabad,4,20000,80000
+1013,13-01-26,Suresh,Chair,Furniture,Bangalore,6,3000,18000
+1014,14-01-26,Neha,Table,Furniture,Mumbai,2,7000,14000
+1015,15-01-26,Varun,Headphones,Accessories,Chennai,3,1500,4500
